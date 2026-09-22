@@ -1,0 +1,13 @@
+# Normaliza finais de linha: LF no repositório, seja qual for o sistema.
+# Sem isso, editar no Windows marca arquivos inteiros como alterados.
+* text=auto eol=lf
+
+# Scripts .bat precisam de CRLF para o cmd.exe do Windows ler direito.
+*.bat text eol=crlf
+
+# Binários: nunca converter.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

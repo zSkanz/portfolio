@@ -1,0 +1,23 @@
+# dependências
+/node_modules
+
+# build
+/.next
+/out
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# variáveis de ambiente (.env.example é versionado de propósito)
+.env
+.env*.local
+
+# deploy
+.vercel
+
+# estado em runtime: lista de espera gravada localmente
+/data
+
+# sistema operacional / editor
+.DS_Store
+Thumbs.db
