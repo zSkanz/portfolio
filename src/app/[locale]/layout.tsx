@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import "../globals.css";
 
+import { ThemeGuard } from "@/components/theme-guard";
 import { ThemeScript } from "@/components/theme-script";
 import { LOCALES, LOCALE_META, getDictionary, isLocale } from "@/lib/i18n/dictionaries";
 import { SITE } from "@/lib/site";
@@ -102,20 +103,26 @@ export default async function LocaleLayout({
   const meta = LOCALE_META[locale];
 
   return (
-    <html
-      lang={meta.htmlLang}
-      dir={meta.dir}
-      // The theme class is written by ThemeScript before paint, which the
-      // server render cannot know about.
-      suppressHydrationWarning
-      className={`${inter.variable} ${outfit.variable}`}
-    >
+    // No className on <html>: ThemeScript owns that attribute.
+    //
+    // React only patches attributes it actually renders, so leaving className
+    // off here keeps it out of reconciliation. Passing one would make React
+    // reset <html class> to the server value on every re-render - including the
+    // soft navigation that switching locale performs - wiping the `dark` class
+    // the script had added and snapping the page back to light.
+    //
+    // The font variables live on <body> instead; every rendered element is a
+    // descendant, so they resolve exactly the same.
+    <html lang={meta.htmlLang} dir={meta.dir} suppressHydrationWarning>
       <head>
         <ThemeScript />
         <link rel="preconnect" href="https://tr.rbxcdn.com" />
         <link rel="dns-prefetch" href="https://games.roblox.com" />
       </head>
-      <body>{children}</body>
+      <body className={`${inter.variable} ${outfit.variable}`}>
+        <ThemeGuard />
+        {children}
+      </body>
     </html>
   );
 }
