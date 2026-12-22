@@ -116,6 +116,20 @@ export const GAMES: GameConfig[] = [
     },
   },
   {
+    universeId: 10774649708,
+    placeId: 86473586185495,
+    role: "contributor",
+    seed: {
+      name: "Chop a Tree and Grow an Egg",
+      creator: "CloudyHouse Studio",
+      visits: 79_489_654,
+      playing: 153_277,
+      favorites: 677_511,
+      iconUrl:
+        "https://tr.rbxcdn.com/180DAY-a40fcafb6978d6036642bff1f7910e78/256/256/Image/Png/noFilter",
+    },
+  },
+  {
     universeId: 4658766475,
     placeId: 13379838093,
     role: "contributor",
