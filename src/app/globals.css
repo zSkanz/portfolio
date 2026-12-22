@@ -50,6 +50,9 @@
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(0, -24px, 0) scale(1.05); }
 }
+@keyframes reveal-in {
+  from { opacity: 0; transform: var(--reveal-from); }
+}
 @keyframes shimmer {
   from { transform: translateX(-100%); }
   to { transform: translateX(200%); }

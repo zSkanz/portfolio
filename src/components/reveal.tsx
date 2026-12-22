@@ -21,12 +21,15 @@ export function Reveal({
   children,
   delay = 0,
   direction = "up",
+  eager = false,
   className,
   as: Tag = "div",
 }: {
   children: React.ReactNode;
   delay?: number;
   direction?: Direction;
+  /** Above the fold: animate with CSS alone, so content never waits for JS. */
+  eager?: boolean;
   className?: string;
   as?: "div" | "li" | "section" | "article" | "span";
 }) {
@@ -35,7 +38,7 @@ export function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || eager) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(true);
@@ -55,13 +58,16 @@ export function Reveal({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [eager]);
 
   return (
     <Tag
       ref={ref as React.Ref<never>}
       className={className}
-      style={{
+      style={eager ? {
+        "--reveal-from": OFFSET[direction],
+        animation: `reveal-in 700ms var(--ease-out-expo) ${delay}ms backwards`,
+      } as React.CSSProperties : {
         opacity: shown ? 1 : 0,
         transform: shown ? "none" : OFFSET[direction],
         transition: `opacity 700ms var(--ease-out-expo) ${delay}ms, transform 700ms var(--ease-out-expo) ${delay}ms`,

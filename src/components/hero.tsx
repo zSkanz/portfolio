@@ -52,7 +52,7 @@ export function Hero() {
   return (
     <section id="home" className="relative flex min-h-svh flex-col justify-center pt-24 pb-16">
       <div className="shell">
-        <Reveal className="mb-6 flex justify-center" delay={0}>
+        <Reveal eager className="mb-6 flex justify-center" delay={0}>
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
@@ -62,25 +62,25 @@ export function Hero() {
           </span>
         </Reveal>
 
-        <Reveal delay={60}>
+        <Reveal eager delay={60}>
           <h1 className="text-center font-display text-[clamp(3.5rem,13vw,9rem)] font-black leading-[0.9] tracking-tighter">
             <span className="text-gradient">{t.hero.title}</span>
           </h1>
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal eager delay={120}>
           <p className="mt-4 text-center font-display text-[clamp(1.05rem,3vw,1.75rem)] font-semibold tracking-tight text-ink-soft">
             {t.hero.subtitle}
           </p>
         </Reveal>
 
-        <Reveal delay={180}>
+        <Reveal eager delay={180}>
           <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-ink-soft/90 sm:text-lg">
             {t.hero.description}
           </p>
         </Reveal>
 
-        <Reveal delay={240}>
+        <Reveal eager delay={240}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#projects"
@@ -100,7 +100,7 @@ export function Hero() {
           </div>
         </Reveal>
 
-        <Reveal delay={320}>
+        <Reveal eager delay={320}>
           <dl className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {stats.map(({ key, icon: Icon, value, format, label, accent, ...rest }) => (
               <div
