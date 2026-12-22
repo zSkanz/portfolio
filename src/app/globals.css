@@ -4,10 +4,14 @@
    in the root layout so there is never a light flash on a dark-mode load. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/* `inline` matters: next/font defines these variables on <body>, so resolving
+   them on :root (the default) would silently drop both webfonts. */
+@theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
 
+@theme {
   --color-canvas: oklch(98.5% 0.005 255);
   --color-surface: oklch(100% 0 0);
   --color-surface-2: oklch(96.5% 0.008 255);
@@ -66,7 +70,7 @@
   body {
     background: var(--color-canvas);
     color: var(--color-ink);
-    font-family: var(--font-sans);
+    @apply font-sans;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;

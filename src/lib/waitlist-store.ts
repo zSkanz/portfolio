@@ -1,6 +1,6 @@
 import "server-only";
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 export interface WaitlistEntry {
@@ -71,14 +71,18 @@ function serialize<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 async function readFileEntries(): Promise<WaitlistEntry[]> {
+  let raw: string;
   try {
-    const raw = await readFile(/* turbopackIgnore: true */ FILE, "utf8");
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as WaitlistEntry[]) : [];
-  } catch {
-    // Missing or corrupt file - treat as an empty waitlist.
-    return [];
+    raw = await readFile(/* turbopackIgnore: true */ FILE, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
   }
+  // An unreadable file must fail the signup: treating it as empty would let the
+  // next write erase everyone already on the list.
+  const parsed: unknown = JSON.parse(raw);
+  if (!Array.isArray(parsed)) throw new Error("Waitlist file is not a list");
+  return parsed as WaitlistEntry[];
 }
 
 async function addFile(entry: WaitlistEntry): Promise<AddResult> {
@@ -87,7 +91,13 @@ async function addFile(entry: WaitlistEntry): Promise<AddResult> {
     if (entries.some((e) => e.email === entry.email)) return "duplicate";
     entries.push(entry);
     await mkdir(/* turbopackIgnore: true */ path.dirname(FILE), { recursive: true });
-    await writeFile(/* turbopackIgnore: true */ FILE, JSON.stringify(entries, null, 2), "utf8");
+    // Write aside and swap in, so a crash mid-write cannot truncate the list.
+    const temp = `${FILE}.tmp`;
+    await writeFile(/* turbopackIgnore: true */ temp, JSON.stringify(entries, null, 2), {
+      encoding: "utf8",
+      mode: 0o600,
+    });
+    await rename(/* turbopackIgnore: true */ temp, FILE);
     return "added";
   });
 }
