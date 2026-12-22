@@ -82,7 +82,11 @@ export const dictionaries = {
       "favorites": "Favorites",
       "live": "Live",
       "filterAll": "All",
-      "autoRefresh": "Auto-refreshes every 60s"
+      "autoRefresh": "Auto-refreshes every 60s",
+      "comingSoon": "Coming soon",
+      "inDevelopment": "In development",
+      "comingSoonDescription": "A new experience I'm building right now. Be the first to know when it launches.",
+      "notifyMe": "Notify me"
     },
     "features": {
       "title": "Skills & Expertise",
@@ -211,7 +215,11 @@ export const dictionaries = {
       "favorites": "Favoritos",
       "live": "Ao vivo",
       "filterAll": "Todos",
-      "autoRefresh": "Atualiza a cada 60s"
+      "autoRefresh": "Atualiza a cada 60s",
+      "comingSoon": "Em breve",
+      "inDevelopment": "Em desenvolvimento",
+      "comingSoonDescription": "Uma nova experiência que estou criando agora. Seja o primeiro a saber quando lançar.",
+      "notifyMe": "Me avise"
     },
     "features": {
       "title": "Habilidades e Expertise",
@@ -340,7 +348,11 @@ export const dictionaries = {
       "favorites": "Favoritos",
       "live": "En vivo",
       "filterAll": "Todos",
-      "autoRefresh": "Se actualiza cada 60s"
+      "autoRefresh": "Se actualiza cada 60s",
+      "comingSoon": "Próximamente",
+      "inDevelopment": "En desarrollo",
+      "comingSoonDescription": "Una nueva experiencia que estoy creando ahora. Sé el primero en saber cuándo se lanza.",
+      "notifyMe": "Avísame"
     },
     "features": {
       "title": "Habilidades y Experiencia",
@@ -469,7 +481,11 @@ export const dictionaries = {
       "favorites": "收藏",
       "live": "实时",
       "filterAll": "全部",
-      "autoRefresh": "每 60 秒自动刷新"
+      "autoRefresh": "每 60 秒自动刷新",
+      "comingSoon": "即将推出",
+      "inDevelopment": "开发中",
+      "comingSoonDescription": "我正在打造的全新体验。上线时第一时间通知你。",
+      "notifyMe": "通知我"
     },
     "features": {
       "title": "技能与专长",
@@ -599,7 +615,11 @@ export const dictionaries = {
       "favorites": "पसंदीदा",
       "live": "लाइव",
       "filterAll": "सभी",
-      "autoRefresh": "हर 60 सेकंड में अपडेट"
+      "autoRefresh": "हर 60 सेकंड में अपडेट",
+      "comingSoon": "जल्द आ रहा है",
+      "inDevelopment": "निर्माण जारी",
+      "comingSoonDescription": "एक नया अनुभव जिस पर मैं अभी काम कर रहा हूँ। लॉन्च की खबर सबसे पहले पाएँ।",
+      "notifyMe": "मुझे सूचित करें"
     },
     "features": {
       "title": "कौशल और विशेषज्ञता",
@@ -729,7 +749,11 @@ export const dictionaries = {
       "favorites": "المفضلة",
       "live": "مباشر",
       "filterAll": "الكل",
-      "autoRefresh": "تحديث تلقائي كل 60 ثانية"
+      "autoRefresh": "تحديث تلقائي كل 60 ثانية",
+      "comingSoon": "قريبًا",
+      "inDevelopment": "قيد التطوير",
+      "comingSoonDescription": "تجربة جديدة أعمل عليها الآن. كن أول من يعرف عند إطلاقها.",
+      "notifyMe": "أعلمني"
     },
     "features": {
       "title": "المهارات والخبرة",
@@ -859,7 +883,11 @@ export const dictionaries = {
       "favorites": "В избранном",
       "live": "Онлайн",
       "filterAll": "Все",
-      "autoRefresh": "Обновляется каждые 60 с"
+      "autoRefresh": "Обновляется каждые 60 с",
+      "comingSoon": "Скоро",
+      "inDevelopment": "В разработке",
+      "comingSoonDescription": "Новая игра, над которой я сейчас работаю. Узнайте о запуске первыми.",
+      "notifyMe": "Уведомить меня"
     },
     "features": {
       "title": "Навыки и Экспертиза",
@@ -989,7 +1017,11 @@ export const dictionaries = {
       "favorites": "お気に入り",
       "live": "ライブ",
       "filterAll": "すべて",
-      "autoRefresh": "60秒ごとに自動更新"
+      "autoRefresh": "60秒ごとに自動更新",
+      "comingSoon": "近日公開",
+      "inDevelopment": "開発中",
+      "comingSoonDescription": "現在制作中の新しいゲームです。公開時にいち早くお知らせします。",
+      "notifyMe": "通知を受け取る"
     },
     "features": {
       "title": "スキルと専門知識",
@@ -1119,7 +1151,11 @@ export const dictionaries = {
       "favorites": "Favoriten",
       "live": "Live",
       "filterAll": "Alle",
-      "autoRefresh": "Aktualisiert alle 60 s"
+      "autoRefresh": "Aktualisiert alle 60 s",
+      "comingSoon": "Demnächst",
+      "inDevelopment": "In Entwicklung",
+      "comingSoonDescription": "Ein neues Spiel, an dem ich gerade arbeite. Erfahre als Erster, wann es startet.",
+      "notifyMe": "Benachrichtigen"
     },
     "features": {
       "title": "Fähigkeiten & Expertise",
@@ -1249,7 +1285,11 @@ export const dictionaries = {
       "favorites": "Favoris",
       "live": "En direct",
       "filterAll": "Tous",
-      "autoRefresh": "Actualisé toutes les 60 s"
+      "autoRefresh": "Actualisé toutes les 60 s",
+      "comingSoon": "Bientôt disponible",
+      "inDevelopment": "En développement",
+      "comingSoonDescription": "Une nouvelle expérience que je crée en ce moment. Soyez le premier informé de sa sortie.",
+      "notifyMe": "Me prévenir"
     },
     "features": {
       "title": "Compétences et Expertise",

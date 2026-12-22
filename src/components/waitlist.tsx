@@ -59,7 +59,7 @@ export function Waitlist() {
   const done = state === "success";
 
   return (
-    <section className="relative pb-24">
+    <section id="waitlist" className="relative pb-24">
       <div className="shell">
         <Reveal>
           <div className="panel panel-glow relative overflow-hidden rounded-3xl p-8 sm:p-12">

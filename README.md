@@ -73,6 +73,10 @@ Para descobrir o `universeId` a partir de um link de jogo:
 curl "https://apis.roblox.com/universes/v1/places/<placeId>/universe"
 ```
 
+**Jogo ainda não lançado:** deixe os números do `seed` em `0`. Enquanto o Roblox
+não liberar os dados, ele aparece como "Em breve"; quando abrir, vira um card
+normal sozinho. Depois do lançamento, preencha o `seed` com os números reais.
+
 Campos opcionais:
 
 - `featured: true` — entra na lista "Jogos Populares" do rodapé.

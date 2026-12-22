@@ -39,9 +39,26 @@ export const ROBLOX_PROFILE_URL = "https://www.roblox.com/users/6193518594/profi
 
 export const GAMES: GameConfig[] = [
   {
+    // Not public yet. Zeroed numbers in `seed` are what mark a game as
+    // unreleased: it shows as "coming soon" until Roblox returns real data.
+    // Once it launches, copy its live numbers here like the other entries.
+    universeId: 10787628698,
+    placeId: 111316657700769,
+    role: "creator",
+    seed: {
+      name: "New Horizon",
+      creator: "",
+      visits: 0,
+      playing: 0,
+      favorites: 0,
+      iconUrl:
+        "https://tr.rbxcdn.com/180DAY-e163ed12b80151586183e96693bc2a16/256/256/Image/Png/noFilter",
+    },
+  },
+  {
     universeId: 7709344486,
     placeId: 109983668079237,
-    role: "contributor",
+    role: "creator",
     featured: true,
     seed: {
       name: "Steal a Brainrot",
@@ -129,7 +146,7 @@ export const GAMES: GameConfig[] = [
   {
     universeId: 5751238941,
     placeId: 16733754732,
-    role: "contributor",
+    role: "creator",
     seed: {
       name: "Anime Islands",
       creator: "ZoneBox Interactive",
@@ -143,7 +160,7 @@ export const GAMES: GameConfig[] = [
   {
     universeId: 5934939262,
     placeId: 17344826266,
-    role: "contributor",
+    role: "creator",
     seed: {
       name: "Anime Odyssey Simulator",
       creator: "Anime X Simulator",
@@ -172,7 +189,7 @@ export const GAMES: GameConfig[] = [
   {
     universeId: 6106603883,
     placeId: 17823719213,
-    role: "contributor",
+    role: "creator",
     displayName: "Anime League",
     seed: {
       name: "Anime League",

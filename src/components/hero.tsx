@@ -42,7 +42,7 @@ export function Hero() {
     {
       key: "games",
       icon: Radio,
-      value: snapshot.games.length,
+      value: snapshot.games.filter((g) => !g.comingSoon).length,
       format: grouped,
       label: t.hero.gamesStats,
       accent: "text-accent",

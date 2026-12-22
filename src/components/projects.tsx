@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import { useT } from "@/components/i18n-provider";
 import { AnimatedNumber } from "@/components/animated-number";
+import { ComingSoonCard } from "@/components/coming-soon-card";
 import { GameCard } from "@/components/game-card";
 import { useLive } from "@/components/live-provider";
 import { Reveal } from "@/components/reveal";
@@ -111,7 +112,11 @@ export function Projects() {
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((game, i) => (
               <Reveal as="li" key={game.universeId} delay={Math.min(i, 7) * 60}>
-                <GameCard game={game} t={t} />
+                {game.comingSoon ? (
+                  <ComingSoonCard game={game} t={t} />
+                ) : (
+                  <GameCard game={game} t={t} />
+                )}
               </Reveal>
             ))}
           </ul>

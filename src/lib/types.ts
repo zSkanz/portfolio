@@ -21,6 +21,8 @@ export interface RobloxGame {
   url: string;
   /** True when this entry fell back to cached/seed values on the last refresh. */
   stale: boolean;
+  /** True while the game is private/unreleased, so there are no numbers to show. */
+  comingSoon: boolean;
 }
 
 export interface GamesSnapshot {

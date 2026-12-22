@@ -61,7 +61,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         description={t.hero.description}
         jobTitle={t.hero.subtitle}
         totalVisits={snapshot.totalVisits}
-        games={snapshot.games.map((g) => ({ name: g.name, url: g.url }))}
+        games={snapshot.games
+          .filter((g) => !g.comingSoon)
+          .map((g) => ({ name: g.name, url: g.url }))}
       />
     </>
   );
@@ -117,7 +119,8 @@ function StructuredData({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      // Game names come from Roblox: escape "<" so one can never close the tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }

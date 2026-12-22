@@ -40,7 +40,7 @@ export function About({ years }: { years: number }) {
 
   const achievements = [
     { label: t.about.gameVisits, value: snapshot.totalVisits, format: compact },
-    { label: t.about.projects, value: snapshot.games.length, format: grouped },
+    { label: t.about.projects, value: snapshot.games.filter((g) => !g.comingSoon).length, format: grouped },
     { label: t.about.majorGames, value: major, format: grouped },
   ];
 

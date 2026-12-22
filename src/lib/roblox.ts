@@ -5,6 +5,7 @@ import {
   GAMES,
   GAME_BY_UNIVERSE,
   SKANZ_GROUP_ID,
+  type GameConfig,
 } from "./games.config";
 
 const GAMES_API = "https://games.roblox.com/v1/games";
@@ -101,6 +102,17 @@ function cleanName(raw: string, fallback: string): string {
 // Fetch + merge
 // ---------------------------------------------------------------------------
 
+/** No seed numbers means the game had not launched when it was added. */
+function isUnreleased(cfg: GameConfig): boolean {
+  return cfg.seed.visits === 0;
+}
+
+async function fetchUniverse(id: number): Promise<ApiGame | undefined> {
+  const res = await getJson<{ data: ApiGame[] }>(`${GAMES_API}?universeIds=${id}`);
+  const game = res?.data?.[0];
+  return isUsable(game) ? game : undefined;
+}
+
 async function fetchUniverses(ids: number[]): Promise<Map<number, ApiGame>> {
   const found = new Map<number, ApiGame>();
   const batches = await Promise.all(
@@ -116,13 +128,8 @@ async function fetchUniverses(ids: number[]): Promise<Map<number, ApiGame>> {
   // a single-id request almost always succeeds where a batch entry failed.
   const missing = ids.filter((id) => !found.has(id));
   if (missing.length && missing.length < ids.length) {
-    const retries = await Promise.all(
-      missing.map((id) => getJson<{ data: ApiGame[] }>(`${GAMES_API}?universeIds=${id}`)),
-    );
-    for (const r of retries) {
-      const g = r?.data?.[0];
-      if (isUsable(g)) found.set(g.id, g);
-    }
+    const retries = await Promise.all(missing.map(fetchUniverse));
+    for (const g of retries) if (g) found.set(g.id, g);
   }
   return found;
 }
@@ -157,16 +164,32 @@ async function fetchIcons(ids: number[]): Promise<Map<number, string>> {
   return out;
 }
 
+/** Upcoming games lead the grid, then most-played, then biggest. */
+function byProminence(a: RobloxGame, b: RobloxGame): number {
+  return (
+    Number(b.comingSoon) - Number(a.comingSoon) ||
+    b.playing - a.playing ||
+    b.visits - a.visits
+  );
+}
+
 /** Per-universe last-known-good values, so a partial outage never shows zeros. */
 const lastGood = new Map<number, RobloxGame>();
 
 async function buildSnapshot(): Promise<GamesSnapshot> {
   const ids = GAMES.map((g) => g.universeId);
-  const [live, votes, icons] = await Promise.all([
-    fetchUniverses(ids),
+  const released = GAMES.filter((g) => !isUnreleased(g)).map((g) => g.universeId);
+  // Roblox hides a private game when it is asked for alone, but returns its real
+  // row inside a batch. Asking alone is what tells us whether it has launched.
+  const unreleased = GAMES.filter(isUnreleased).map((g) => g.universeId);
+
+  const [live, launched, votes, icons] = await Promise.all([
+    fetchUniverses(released),
+    Promise.all(unreleased.map(fetchUniverse)),
     fetchVotes(ids),
     fetchIcons(ids),
   ]);
+  for (const g of launched) if (g) live.set(g.id, g);
 
   const games: RobloxGame[] = GAMES.map((cfg) => {
     const api = live.get(cfg.universeId);
@@ -202,14 +225,15 @@ async function buildSnapshot(): Promise<GamesSnapshot> {
       iconUrl: icons.get(cfg.universeId) ?? prev?.iconUrl ?? cfg.seed.iconUrl,
       url: `https://www.roblox.com/games/${api?.rootPlaceId || cfg.placeId}/`,
       stale: !api,
+      // A released game always has seed numbers, so an outage cannot demote it.
+      comingSoon: !api && !prev && isUnreleased(cfg),
     };
 
     if (api) lastGood.set(cfg.universeId, game);
     return game;
   });
 
-  // Most-played first, then biggest. Matches how a visitor scans the grid.
-  games.sort((a, b) => b.playing - a.playing || b.visits - a.visits);
+  games.sort(byProminence);
 
   return {
     games,
@@ -261,7 +285,8 @@ function seedSnapshot(): GamesSnapshot {
     iconUrl: cfg.seed.iconUrl,
     url: `https://www.roblox.com/games/${cfg.placeId}/`,
     stale: true,
-  })).sort((a, b) => b.playing - a.playing || b.visits - a.visits);
+    comingSoon: isUnreleased(cfg),
+  })).sort(byProminence);
 
   return {
     games,

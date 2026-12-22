@@ -22,7 +22,8 @@ export function SiteFooter() {
   };
 
   // Featured entries first, then whatever else has the most visits.
-  const popular = [...snapshot.games]
+  const popular = snapshot.games
+    .filter((g) => !g.comingSoon)
     .sort((a, b) => Number(b.featured) - Number(a.featured) || b.visits - a.visits)
     .slice(0, 5);
 
